@@ -893,7 +893,7 @@ if (want("a11y")) {
 /* ---------- production details ---------- */
 if (want("prod")) {
   console.log("production");
-  const files = fs.readdirSync(path.join(ROOT, "cse214")).map((f) => "/cse214/" + f).concat(["/index.html"]);
+  const files = fs.readdirSync(path.join(ROOT, "cse214")).map((f) => "/cse214/" + f).concat(["/cse373/index.html", "/index.html"]);
   /* every internal link and asset exists; every page has the basics */
   for (const f of files) {
     const res = await fetch(BASE + f);
@@ -940,14 +940,18 @@ if (want("prod")) {
     ok(shown.blocks === 1 && shown.extra === 0, "show code shows one function's listing and nothing else", shown);
     await c.close();
   }
-  /* CSE 373 is a notice on the home page, not somewhere to go */
+  /* CSE 373 is a course like CSE 214: its card on the home page opens its page (built from skiena373viz/) */
   {
-    const { page: home, ctx: homeCtx } = await (async () => { const c = await browser.newContext(); const g = await c.newPage(); await g.goto(BASE + "/index.html"); return { page: g, ctx: c }; })();
-    const box = home.locator(".tile.soon");
-    ok(/Under construction/i.test(await box.textContent()) && /CSE 373/.test(await box.textContent()), "the home page says CSE 373 is under construction");
-    ok((await home.locator('a[href*="cse373"]').count()) === 0 && (await box.locator("xpath=ancestor-or-self::a").count()) === 0, "the CSE 373 box can't be clicked into");
-    await homeCtx.close();
-    ok((await fetch(BASE + "/cse373/index.html")).status === 404, "there is no CSE 373 page to reach by address");
+    const c = await browser.newContext();
+    const home = await c.newPage();
+    await home.goto(BASE + "/index.html");
+    const card = home.locator('a.tile[href="cse373/index.html"]');
+    ok((await card.count()) === 1 && /CSE 373/.test(await card.textContent()), "the home page's CSE 373 card opens the course");
+    await card.click();
+    await home.waitForSelector(".v373 .tiles a.tile");
+    ok((await home.locator(".page-head h1").textContent()) === "CSE 373", "the CSE 373 page is titled CSE 373");
+    ok((await home.locator(".v373 .tiles a.tile").count()) === 6, "the CSE 373 page has a card for each of its six modules");
+    await c.close();
   }
   /* headers */
   const h = await fetch(BASE + "/cse214/sorting.html");

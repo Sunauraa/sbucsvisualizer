@@ -42,7 +42,7 @@ export function currentVersion() {
 /** every page that links to assets (not, for example, Google's site-verification file in the root) */
 export function pages() {
   const html = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html")).sort()
-    .concat(fs.readdirSync(path.join(ROOT, "cse214")).filter((f) => f.endsWith(".html")).map((f) => "cse214/" + f));
+    .concat(["cse214", "cse373"].flatMap((dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith(".html")).map((f) => dir + "/" + f)));
   return html.filter((p) => /assets\//.test(fs.readFileSync(path.join(ROOT, p), "utf8")));
 }
 

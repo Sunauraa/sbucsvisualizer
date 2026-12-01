@@ -1,0 +1,1 @@
+import{t as e}from"./GraphPage-BKYjq0Dw.js";import{t}from"./jsx-runtime-DHXBON9B.js";var n=t();function r(t){return(0,n.jsx)(e,{kind:`topological-sort`,...t})}export{r as default};

@@ -45,7 +45,7 @@ Inputs take negative and decimal numbers. Java listings use `double` for stored 
 the Java parameter is an `int` (recursion's n, hash-table keys, counting sort keys) a decimal is rejected with a
 message saying why, and counting sort runs its own "not an integer" error branch.
 
-CSE 373 is not built yet: the home page shows it as an "Under construction" box that does not link anywhere.
+CSE 373 is `cse373/index.html`, built from `skiena373viz/` (React + Vite) with `cd skiena373viz && npm run build`. It uses this site's header, footer, stylesheet and course-page cards; edit the app in `skiena373viz/src`, then rebuild and commit `cse373/`.
 
 ## Learning tools
 

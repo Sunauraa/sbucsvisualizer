@@ -58,7 +58,8 @@ describe('App', () => {
     window.history.replaceState(null, '', '#/dp/demo?q=42');
     render(<App load={load} />);
     expect(await screen.findByText('param 42')).toBeInTheDocument();
-    expect(document.title).toBe('Dynamic programming · Skiena373Viz');
+    expect(document.title).toBe('Dynamic programming · CSE 373');
+    expect(screen.getByRole('heading', { level: 1, name: 'Dynamic programming' })).toBeInTheDocument();
   });
   it('view tabs carry only the keys the module lists in carryParams', async () => {
     const twoViews: ModuleManifest = {
@@ -94,12 +95,13 @@ describe('App', () => {
     }));
     const everything = () => Promise.resolve({ modules: [...course, example], failures: [] });
 
-    it('the top navigation has the six course modules and no worked example; the home page keeps one line linking to it', async () => {
+    it('the course page is titled CSE 373, has a card for each of the six course modules and none for the worked example, and keeps one line linking to it', async () => {
       render(<App load={everything} />);
-      const nav = await screen.findByRole('navigation', { name: 'Modules' });
-      expect(within(nav).getAllByRole('link')).toHaveLength(6);
-      expect(within(nav).queryByText('Worked example')).toBeNull();
-      expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(6);
+      expect(await screen.findByRole('heading', { level: 1, name: 'CSE 373' })).toBeInTheDocument();
+      const cards = await screen.findAllByRole('link', { name: /Open module/ });
+      expect(cards).toHaveLength(6);
+      expect(within(screen.getByRole('list')).queryByText('Worked example')).toBeNull();
+      expect(screen.getAllByRole('heading', { level: 2 })).toHaveLength(6);
       expect(screen.getByRole('link', { name: 'The worked example' })).toHaveAttribute('href', '#/example');
     });
 
@@ -118,9 +120,9 @@ describe('App', () => {
       expect(await screen.findByText('example view')).toBeInTheDocument();
     });
   });
-  it('the footer links to the shipped licence notices, and the notices are in public/', async () => {
-    render(<App load={load} />);
-    expect(await screen.findByRole('link', { name: 'Licences' })).toHaveAttribute('href', 'THIRD_PARTY_LICENSES.txt');
+  it('the page footer links to the shipped licence notices, and the notices are in public/', () => {
+    const page = readFileSync(join(process.cwd(), 'index.html'), 'utf8');
+    expect(page).toMatch(/<footer class="site">[\s\S]*<a href="THIRD_PARTY_LICENSES.txt">Licences<\/a>[\s\S]*<\/footer>/);
     const notices = readFileSync(join(process.cwd(), 'public', 'THIRD_PARTY_LICENSES.txt'), 'utf8');
     for (const name of ['react ', 'react-dom ', 'd3-force ', 'd3-dispatch ', 'd3-quadtree ', 'd3-timer ']) expect(notices, name).toContain(`\n${name}`);
     expect(notices).toContain('MIT License');

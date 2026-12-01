@@ -13,25 +13,26 @@ export function ModulePage({ module, route }: { readonly module: ModuleManifest;
   // The module's shared input (a graph, a formula) follows the learner between views.
   const carried = pickParams(route.params, module.carryParams);
   return (
-    <>
-      <p className="eyebrow">{info && info.unit > 0 ? `Unit ${info.unit} · ` : ''}{info?.unitTitle}</p>
-      <h1 tabIndex={-1}>{view ? view.title : info?.title}</h1>
+    <div className="section">
       {module.views.length > 1 ? (
-        <nav className="views" aria-label={`${info?.title ?? module.id} views`}>
+        <nav className="tabs" aria-label={`${info?.title ?? module.id} views`}>
           {module.views.map((v) => (
             <a key={v.id} href={viewHref(module.id, v.id, carried)} aria-current={v.id === view?.id ? 'page' : undefined}>{v.title}</a>
           ))}
         </nav>
       ) : null}
       {view ? (
-        <>
-          <p className="lead">{view.summary} <span className="muted small">{view.lectures.map(lectureLabel).join(', ')}</span></p>
+        <div className="panel main">
+          <p className="view-lead">
+            {module.views.length > 1 ? null : <strong>{view.title}. </strong>}
+            {view.summary} <span className="muted small">{view.lectures.map(lectureLabel).join(', ')}</span>
+          </p>
           <ErrorBoundary resetKey={`${module.id}/${view.id}`}>
             <ViewHost key={`${module.id}/${view.id}`} view={view} params={route.params} />
           </ErrorBoundary>
-        </>
+        </div>
       ) : <p>There is no view called “{route.viewId}” here. Pick one above.</p>}
-    </>
+    </div>
   );
 }
 

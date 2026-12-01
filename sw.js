@@ -34,6 +34,7 @@ const PAGES = [
   "cse214/hashtables.html",
   "cse214/graphs.html",
   "cse214/sorting.html",
+  "cse373/index.html",
 ];
 const ASSETS = [
   "assets/css/style.css",
