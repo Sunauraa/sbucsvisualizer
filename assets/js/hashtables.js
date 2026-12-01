@@ -913,7 +913,7 @@
     ], (t) => {
       T.keyType = t;
       fresh(T.m); T.probesTotal = 0; T.opsTotal = 0;
-      q("key").placeholder = t === "str" ? "cat" : "42";
+      q("key").placeholder = "random";
       q("key").value = "";
       shareClass();
       dock.show(listing("put"));

@@ -6,8 +6,8 @@
 <title>Trees</title>
 <meta name="description" content="Step through traversals, binary search trees, AVL rotations, (2,4)-trees and B-trees, with a live call stack.">
 <meta name="theme-color" content="#1b365d">
-<link rel="stylesheet" href="../assets/css/style.css?v=8beaa1b1566f">
-<link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=8beaa1b1566f">
+<link rel="stylesheet" href="../assets/css/style.css?v=7de8fd09e5a9">
+<link rel="icon" type="image/svg+xml" href="../assets/logo.svg?v=7de8fd09e5a9">
 </head>
 <body>
 
@@ -40,6 +40,14 @@
         <label for="bt-order">order m</label><input type="number" id="bt-order" value="5" min="3" max="7" style="width:4rem">
       </div>
 
+      <div class="field" data-in="nb" data-bar="tools-bst" title="When the node you delete has two children, its value is replaced by the in-order predecessor (largest key on its left) or successor (smallest key on its right)">
+        <label for="bst-nb">replace with</label>
+        <select id="bst-nb" class="nb-pick" style="width:auto"><option value="pred">predecessor</option><option value="succ">successor</option></select>
+      </div>
+      <div class="field" data-in="nb" data-bar="tools-avl" title="When the node you delete has two children, its value is replaced by the in-order predecessor (largest key on its left) or successor (smallest key on its right)">
+        <label for="avl-nb">replace with</label>
+        <select id="avl-nb" class="nb-pick" style="width:auto"><option value="pred">predecessor</option><option value="succ">successor</option></select>
+      </div>
       <div class="toolbar" id="tools-trav" data-ops style="margin:0">
         <button id="tr-pre" data-needs="">pre-order</button>
         <button id="tr-in" data-needs="">in-order</button>
@@ -58,13 +66,9 @@
 
       <div class="toolbar" id="tools-bst" data-ops style="margin:0;display:none">
         <div id="bst-style" title="Run insert, search and delete as loops or as recursive calls"></div>
-        <div class="field" data-more title="Which neighbour a delete of a two-child node copies, and which one the button finds">
-          <label for="bst-nb">use</label>
-          <select id="bst-nb" class="nb-pick" style="width:auto"><option value="pred">predecessor</option><option value="succ">successor</option></select>
-        </div>
         <button id="bst-insert" data-needs="val">insert</button>
         <button id="bst-search" data-needs="val">search</button>
-        <button id="bst-delete" data-needs="val">delete</button>
+        <button id="bst-delete" data-needs="val nb">delete</button>
         <button id="bst-pred" data-needs="val">predecessor</button>
         <button id="bst-height" data-needs="">height(root)</button>
         <div class="sep"></div>
@@ -74,13 +78,9 @@
       </div>
 
       <div class="toolbar" id="tools-avl" data-ops style="margin:0;display:none">
-        <div class="field" data-more title="Which neighbour a delete of a two-child node copies, and which one the button finds">
-          <label for="avl-nb">use</label>
-          <select id="avl-nb" class="nb-pick" style="width:auto"><option value="pred">predecessor</option><option value="succ">successor</option></select>
-        </div>
         <button id="avl-insert" data-needs="val">insert</button>
         <button id="avl-search" data-needs="val">search</button>
-        <button id="avl-delete" data-needs="val">delete</button>
+        <button id="avl-delete" data-needs="val nb">delete</button>
         <button id="avl-pred" data-needs="val">predecessor</button>
         <button id="avl-height" data-needs="">height(root)</button>
         <div class="sep"></div>
@@ -169,6 +169,8 @@
         <tr data-part="btree"><td>B-tree, order m</td><td class="one">Θ(m log n) / Θ(1)</td><td class="one">Θ(m log n) / Θ(1)</td><td class="one">Θ(m log n) / Θ(1)</td><td class="one">Θ(m log n) / Θ(1)</td><td>≤ log<sub>⌈m/2⌉</sub>n</td><td>split / transfer / fusion</td></tr>
         <tr data-part="trav"><td>Traversal, height, size</td><td colspan="4">Θ(n) / Θ(h) for the recursive ones (the call stack); level-order Θ(n) / Θ(n) for its queue</td><td></td><td></td></tr>
       </table>
+    <p class="small muted" style="margin:.5rem 0 0" data-part="t24 btree"><b>n</b> is the number of keys stored in the tree. <b>m</b> is the order: the most children a node may have, so it holds up to m − 1 keys. The tree is at most about log n levels tall, and at each level a search scans up to m − 1 keys, so a B-tree costs Θ(m · log n). A (2,4)-tree is the case m = 4: a constant, so it is just Θ(log n).</p>
+
     </div>
     <p class="small muted" style="margin:.6rem 0 0" data-part="avl">Tight balance keeps lookups short; the price is rotations on updates.</p>
     <p class="small muted" style="margin:.6rem 0 0" data-part="t24">A red-black tree is a (2,4)-tree drawn with binary nodes and colours, so it costs the same.</p>
@@ -185,11 +187,11 @@
     <p class="foot-legal"><a href="../privacy.html">Privacy</a> · <a href="../terms.html">Terms</a> · <a href="../credits.html">Credits</a> · <a href="https://forms.gle/9jS8QR9ZPHqK9xR18" target="_blank" rel="noopener">Feedback</a></p>
   </div>
 </footer>
-<script src="../assets/js/core.js?v=8beaa1b1566f"></script>
-<script src="../assets/js/account.js?v=8beaa1b1566f"></script>
-<script src="../assets/js/motion.js?v=8beaa1b1566f"></script>
-<script src="../assets/js/playground.js?v=8beaa1b1566f"></script>
-<script src="../assets/js/trees.js?v=8beaa1b1566f"></script>
+<script src="../assets/js/core.js?v=7de8fd09e5a9"></script>
+<script src="../assets/js/account.js?v=7de8fd09e5a9"></script>
+<script src="../assets/js/motion.js?v=7de8fd09e5a9"></script>
+<script src="../assets/js/playground.js?v=7de8fd09e5a9"></script>
+<script src="../assets/js/trees.js?v=7de8fd09e5a9"></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
