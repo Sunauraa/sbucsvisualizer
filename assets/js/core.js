@@ -726,11 +726,17 @@
         main.insertBefore(run, bar);
         /* the inputs this menu's tab shows, and which of them the chosen function reads */
         const inputs = DSA.$$("[data-in]", main).filter((f) => !f.dataset.tab || f.dataset.tab.split(/\s+/).indexOf(id) >= 0);
+        /* a button's label can change (a setting renames "predecessor" to "successor"): the menu follows it */
+        const relabel = () => mine.forEach((b, k) => { sel.options[k + 1].text = b.textContent.trim(); });
+        sel.addEventListener("mousedown", relabel);
+        sel.addEventListener("focus", relabel);
         const chosen = () => (sel.value ? document.getElementById(sel.value) : null);
         const update = () => {
           const b = chosen();
           const need = b ? (b.dataset.needs || "").split(/\s+/) : [];
-          inputs.forEach((f) => f.classList.toggle("need-off", need.indexOf(f.dataset.in) < 0));
+          /* an input that belongs to one bar (data-bar) stays off in the others */
+          inputs.forEach((f) => f.classList.toggle("need-off", need.indexOf(f.dataset.in) < 0 || (!!f.dataset.bar && f.dataset.bar !== bar.id)));
+          relabel();
           run.hidden = !b;
         };
         sel.addEventListener("change", update);
